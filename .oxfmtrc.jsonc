@@ -1,0 +1,5 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortTailwindcss": { "stylesheet": "./input.css" },
+  "ignorePatterns": ["output.min.*", "pnpm-lock.yaml"],
+}

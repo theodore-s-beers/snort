@@ -31,16 +31,10 @@ sortButton?.addEventListener("click", async () => {
 
     let j = i;
 
-    while (
-      j > 0 &&
-      Number(boxes[j].innerHTML) < Number(boxes[j - 1].innerHTML)
-    ) {
+    while (j > 0 && Number(boxes[j].innerHTML) < Number(boxes[j - 1].innerHTML)) {
       await sleep(250);
 
-      [boxes[j].innerHTML, boxes[j - 1].innerHTML] = [
-        boxes[j - 1].innerHTML,
-        boxes[j].innerHTML,
-      ];
+      [boxes[j].innerHTML, boxes[j - 1].innerHTML] = [boxes[j - 1].innerHTML, boxes[j].innerHTML];
 
       swaps++;
 
@@ -65,9 +59,7 @@ sortButton?.addEventListener("click", async () => {
   const swapsCount = document.getElementById("swaps-count") as HTMLSpanElement;
   swapsCount.innerText = String(swaps);
 
-  const swapsReport = document.getElementById(
-    "swaps-report",
-  ) as HTMLParagraphElement;
+  const swapsReport = document.getElementById("swaps-report") as HTMLParagraphElement;
   swapsReport.classList.remove("hidden");
 });
 
@@ -82,9 +74,7 @@ rerollButton?.addEventListener("click", () => {
 
     box.classList.remove("bg-green-200");
 
-    const swapsReport = document.getElementById(
-      "swaps-report",
-    ) as HTMLParagraphElement;
+    const swapsReport = document.getElementById("swaps-report") as HTMLParagraphElement;
     swapsReport.classList.add("hidden");
   }
 });
